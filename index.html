@@ -1,0 +1,97 @@
+<html>
+<head> 
+	<title> My Dad || Websites </title>
+<link rel="icon" type="jpg" href="mydad.jpeg">
+<link rel="stylesheet" href="stylish.css">
+
+</head>
+<Body>
+
+<nav>
+     <ul class="nav-links">
+	<li><a href="index.html"> Home </a></li>
+	<li><a href="background.html"> Background </a></li>
+	<li><a href="achievement.html"> Achievement </a></li>
+	<li><a href="gallery.html"> Gallery </a></li>
+	<li><a href="contact.html"> Contact </a></li>
+	 </ul>
+</nav>
+
+<div class="digital-clock">
+    <p id="current-time"></p>
+    <p id="current-date"></p>
+    <span>MALAYSIA</span>
+</div>
+
+<div class="home-container">
+
+<div class="home-section reveal">
+	<h1> Hi, this is my dad, <br> 
+<span style="color: #548235;">Wan Roslan Esmanto.</span></h1>
+	<h2> Welcome to Wan Roslan Esmanto's personal website! Here, you can get to know more
+        about him including his background, achievements, memorable moments and the person he is today</h2>
+	<h5><i> Discipline yourself today to create a better tomorrow.</i></h5>
+
+<div class="page-buttons">
+	<a href="index.html" class="page-btn"> Home </a>
+	<a href="javascript:history.back()" class="page-btn"> Back </a>
+	<a href="background.html" class="page-btn"> Next </a>
+</div>
+
+</div>
+
+<img src="dad.jpeg" alt="Picture of my dad" class="dad-picture">
+
+</div>
+
+
+<!-- COPYRIGHT FOOTER -->
+<footer class="copyright-footer">
+    <p>
+        © 2026 | This website is developed to fulfill the
+        requirement of IMD318 Introduction to Web Content
+        Management and Design
+    </p>
+</footer>
+
+
+<script>
+const reveals = document.querySelectorAll('.reveal');
+
+function revealOnScroll() {
+    reveals.forEach(element => {
+        const elementTop = element.getBoundingClientRect().top;
+        const windowHeight = window.innerHeight;
+
+        if (elementTop < windowHeight - 100) {
+            element.classList.add('active');
+        }
+    });
+}
+
+window.addEventListener('scroll', revealOnScroll);
+revealOnScroll();
+</script>
+
+<script>
+function updateClock() {
+    const now = new Date();
+
+    document.getElementById("current-time").textContent =
+        now.toLocaleTimeString("en-US");
+
+    document.getElementById("current-date").textContent =
+        now.toLocaleDateString("en-GB", {
+            weekday: "long",
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+        });
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+</script>
+
+</body>
+</html>

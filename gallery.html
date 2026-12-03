@@ -1,0 +1,233 @@
+<html>
+<head>
+    <title>My Dad || Gallery</title>
+    <link rel="icon" type="jpg" href="mydad.jpeg">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="stylish.css">
+
+<style>
+body {
+            background-color: #D5F4E6;
+        }
+p {
+  font-size: 30px;
+color: green;
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+    <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="background.html">Background</a></li>
+        <li><a href="achievement.html">Achievement</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html">Contact</a></li>
+    </ul>
+</nav>
+
+<div class="digital-clock">
+    <p id="current-time"></p>
+    <p id="current-date"></p>
+    <span>MALAYSIA</span>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</head>
+
+<!-- GALLERY INTRODUCTION -->
+<div class="gallery-header reveal">
+
+    <h1>Gallery</h1>
+
+    <p>
+        A collection of memorable moments, meaningful experiences
+        <br> and cherished memories throughout my dad's life.
+    </p>
+
+</div>
+
+
+
+<div class="gallery-section reveal">
+
+    <h2>Family Photos</h2>
+
+    <div id="familyCarousel" class="carousel slide" data-ride="carousel">
+
+        <!-- Indicators -->
+        <ul class="carousel-indicators">
+            <li data-target="#familyCarousel" data-slide-to="0" class="active"></li>
+            <li data-target="#familyCarousel" data-slide-to="1"></li>
+            <li data-target="#familyCarousel" data-slide-to="2"></li>
+            <li data-target="#familyCarousel" data-slide-to="3"></li>
+            <li data-target="#familyCarousel" data-slide-to="4"></li>
+            <li data-target="#familyCarousel" data-slide-to="5"></li>
+        </ul>
+
+        <!-- Carousel -->
+        <div class="carousel-inner">
+
+            <div class="carousel-item active">
+                <img src="family1.jpeg" alt="Family Photo 1">
+            </div>
+
+            <div class="carousel-item">
+                <img src="family2.jpeg" alt="Family Photo 2">
+            </div>
+
+            <div class="carousel-item">
+                <img src="family3.jpeg" alt="Family Photo 3">
+            </div>
+
+            <div class="carousel-item">
+                <img src="family4.jpeg" alt="Family Photo 4">
+            </div>
+
+            <div class="carousel-item">
+                <img src="family5.jpeg" alt="Family Photo 5">
+            </div>
+
+            <div class="carousel-item">
+                <img src="family6.jpeg" alt="Family Photo 6">
+            </div>
+
+        </div>
+
+        <!-- Controls -->
+        <a class="carousel-control-prev" href="#familyCarousel" data-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </a>
+
+        <a class="carousel-control-next" href="#familyCarousel" data-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </a>
+
+    </div>
+
+</div>
+
+<!-- WORK-RELATED Photos -->
+<div class="gallery-section reveal">
+
+    <h2>Work-Related Photos</h2>
+
+    <div id="workCarousel" class="carousel slide" data-ride="carousel">
+
+        <!-- Indicators -->
+        <ul class="carousel-indicators">
+            <li data-target="#workCarousel" data-slide-to="0" class="active"></li>
+            <li data-target="#workCarousel" data-slide-to="1"></li>
+            <li data-target="#workCarousel" data-slide-to="2"></li>
+            <li data-target="#workCarousel" data-slide-to="3"></li>
+            <li data-target="#workCarousel" data-slide-to="4"></li>
+            <li data-target="#workCarousel" data-slide-to="5"></li>
+        </ul>
+
+        <!-- Carousel -->
+        <div class="carousel-inner">
+
+            <div class="carousel-item active">
+                <img src="work1.jpeg" alt="Work Picture 1">
+            </div>
+
+            <div class="carousel-item">
+                <img src="work2.jpeg" alt="Work Picture 2">
+            </div>
+
+            <div class="carousel-item">
+                <img src="work3.jpeg" alt="Work Picture 3">
+            </div>
+
+            <div class="carousel-item">
+                <img src="work4.jpeg" alt="Work Picture 4">
+            </div>
+
+            <div class="carousel-item">
+                <img src="work5.jpeg" alt="Work Picture 5">
+            </div>
+
+            <div class="carousel-item">
+                <img src="work6.jpeg" alt="Work Picture 6">
+            </div>
+
+        </div>
+
+        <!-- Controls -->
+        <a class="carousel-control-prev" href="#workCarousel" data-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </a>
+
+        <a class="carousel-control-next" href="#workCarousel" data-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </a>
+
+    </div>
+
+</div>
+
+<div class="page-buttons gallery-buttons">
+	<a href="index.html" class="page-btn"> Home </a>
+	<a href="javascript:history.back()" class="page-btn"> Back </a>
+	<a href="contact.html" class="page-btn"> Next </a>
+</div>
+
+
+<!-- COPYRIGHT FOOTER -->
+<footer class="copyright-footer">
+    <p>
+        © 2026 | This website is developed to fulfill the
+        requirement of IMD318 Introduction to Web Content
+        Management and Design
+    </p>
+</footer>
+
+
+<script>
+
+const reveals = document.querySelectorAll('.reveal');
+
+function revealOnScroll() {
+    reveals.forEach(element => {
+        const elementTop = element.getBoundingClientRect().top;
+        const windowHeight = window.innerHeight;
+
+        if (elementTop < windowHeight - 100) {
+            element.classList.add('active');
+        }
+    });
+}
+
+window.addEventListener('scroll', revealOnScroll);
+revealOnScroll();
+
+</script>
+
+<script>
+function updateClock() {
+    const now = new Date();
+
+    document.getElementById("current-time").textContent =
+        now.toLocaleTimeString("en-US");
+
+    document.getElementById("current-date").textContent =
+        now.toLocaleDateString("en-GB", {
+            weekday: "long",
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+        });
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+</script>
+
+</body>
+</html>

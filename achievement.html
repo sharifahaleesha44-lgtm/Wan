@@ -1,0 +1,155 @@
+<html>
+<head>
+    <title>My Dad || Achievement</title>
+    <link rel="icon" type="jpg" href="mydad.jpeg">
+    <link rel="stylesheet" href="stylish.css">
+</head>
+
+<body>
+
+<nav>
+    <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="background.html">Background</a></li>
+        <li><a href="achievement.html">Achievement</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html">Contact</a></li>
+    </ul>
+</nav>
+
+<div class="digital-clock">
+    <p id="current-time"></p>
+    <p id="current-date"></p>
+    <span>MALAYSIA</span>
+</div>
+
+<!-- ACHIEVEMENT INTRODUCTION -->
+<div class="achievement-header reveal">
+
+    <h1>Personal Achievements & Milestones</h1>
+
+    <p>
+        A reflection of my dad's journey, personal growth
+        and the meaningful accomplishments throughout his life.
+    </p>
+
+</div>
+
+<!-- LIFE JOURNEY -->
+<div class="journey-section reveal">
+
+    <h2>A Journey Through Life</h2>
+
+    <div class="journey-container">
+
+        <div class="journey-image">
+            <img src="achievement.jpg" alt="My dad's achievement">
+        </div>
+
+        <div class="journey-info">
+            <p>
+                Throughout his life, my dad has gained valuable
+                experiences through education, work and family.
+                Each experience has helped shape the person he is
+                today and taught him important lessons about life.
+            </p>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- WHAT HE VALUES MOST -->
+<div class="values-section reveal">
+
+    <h2>What He Values Most</h2>
+
+    <div class="values-container">
+
+        <div class="value-card">
+            <h3>Family</h3>
+            <p>
+                Cherishing family bonds and spending meaningful
+                moments with loved ones.
+            </p>
+        </div>
+
+        <div class="value-card">
+            <h3>Discipline</h3>
+            <p>
+                Believing in self-discipline, consistency
+                and personal growth.
+            </p>
+        </div>
+
+        <div class="value-card">
+            <h3>Responsibility</h3>
+            <p>
+                Being committed to his duties and always
+                fulfilling his responsibilities.
+            </p>
+        </div>
+
+    </div>
+
+</div>
+
+<div class="page-buttons achievement-buttons">
+	<a href="index.html" class="page-btn"> Home </a>
+	<a href="javascript:history.back()" class="page-btn"> Back </a>
+	<a href="gallery.html" class="page-btn"> Next </a>
+</div>
+
+
+<!-- COPYRIGHT FOOTER -->
+<footer class="copyright-footer">
+    <p>
+        © 2026 | This website is developed to fulfill the
+        requirement of IMD318 Introduction to Web Content
+        Management and Design
+    </p>
+</footer>
+
+
+<script>
+
+const reveals = document.querySelectorAll('.reveal');
+
+function revealOnScroll() {
+    reveals.forEach(element => {
+        const elementTop = element.getBoundingClientRect().top;
+        const windowHeight = window.innerHeight;
+
+        if (elementTop < windowHeight - 100) {
+            element.classList.add('active');
+        }
+    });
+}
+
+window.addEventListener('scroll', revealOnScroll);
+revealOnScroll();
+
+</script>
+
+<script>
+function updateClock() {
+    const now = new Date();
+
+    document.getElementById("current-time").textContent =
+        now.toLocaleTimeString("en-US");
+
+    document.getElementById("current-date").textContent =
+        now.toLocaleDateString("en-GB", {
+            weekday: "long",
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+        });
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+</script>
+
+</body>
+</html>

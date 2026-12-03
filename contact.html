@@ -1,0 +1,149 @@
+<html>
+<head>
+    <title>My Dad || Contact</title>
+    <link rel="icon" type="jpg" href="mydad.jpeg">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="stylish.css">
+
+<style>
+body {
+            background-color: #D5F4E6;
+        }
+</style>
+</head>
+
+<body>
+
+<nav>
+    <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="background.html">Background</a></li>
+        <li><a href="achievement.html">Achievement</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html">Contact</a></li>
+    </ul>
+</nav>
+
+<div class="digital-clock">
+    <p id="current-time"></p>
+    <p id="current-date"></p>
+    <span>MALAYSIA</span>
+</div>
+
+<!-- CONTACT CARD -->
+<div class="contact-card reveal">
+
+    <!-- CONTACT HEADER -->
+    <div class="contact-header">
+
+        <span class="contact-label">CONTACT</span>
+
+        <h1>Get in Touch</h1>
+
+        <p>
+            Thank you for taking the time to explore my dad's website.
+            If you would like to get in touch, feel free to contact my dad here!
+        </p>
+
+    </div>
+
+    <div class="contact-divider"></div>
+
+    <!-- EMAIL SECTION -->
+    <div class="email-section">
+
+        <h2>My Dad's Email</h2>
+
+        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=mydad@email.com"
+   target="_blank"
+   class="email-box">
+
+    <span class="email-icon">✉</span>
+    <span>mydad@email.com</span>
+    <span class="email-arrow">↗</span>
+
+</a>
+
+    </div>
+
+    <!-- SOCIAL MEDIA SECTION -->
+    <div class="social-section">
+
+        <h2>Find Me On</h2>
+
+        <div class="social-links">
+
+            <a href="https://www.facebook.com/login/" target="_blank">
+                <img src="facebook.png" alt="Facebook">
+                <span>Facebook</span>
+            </a>
+
+            <a href="https://www.instagram.com/accounts/login/" target="_blank">
+                <img src="instagram.png" alt="Instagram">
+                <span>Instagram</span>
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="page-buttons contact-buttons">
+	<a href="index.html" class="page-btn"> Home </a>
+	<a href="javascript:history.back()" class="page-btn"> Back </a>
+</div>
+
+
+<!-- COPYRIGHT FOOTER -->
+<footer class="copyright-footer">
+    <p>
+        © 2026 | This website is developed to fulfill the
+        requirement of IMD318 Introduction to Web Content
+        Management and Design
+    </p>
+</footer>
+
+
+<script>
+
+const reveals = document.querySelectorAll('.reveal');
+
+function revealOnScroll() {
+    reveals.forEach(element => {
+        const elementTop = element.getBoundingClientRect().top;
+        const windowHeight = window.innerHeight;
+
+        if (elementTop < windowHeight - 100) {
+            element.classList.add('active');
+        }
+    });
+}
+
+window.addEventListener('scroll', revealOnScroll);
+revealOnScroll();
+
+</script>
+
+<script>
+function updateClock() {
+    const now = new Date();
+
+    document.getElementById("current-time").textContent =
+        now.toLocaleTimeString("en-US");
+
+    document.getElementById("current-date").textContent =
+        now.toLocaleDateString("en-GB", {
+            weekday: "long",
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+        });
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+</script>
+
+</body>
+</html>
